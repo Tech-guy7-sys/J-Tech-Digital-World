@@ -17,7 +17,8 @@
     "test:jt-motion": "node --test scripts/test-jt-motion-timeline.mjs",
     "test:jt-studio": "node --test scripts/test-jt-studio-arrangement.mjs",
     "test:jt-account-cloud-connectors": "node --test scripts/test-jt-account-cloud-connectors.mjs",
-    "test:jt-account-supabase-auth": "node --test scripts/test-jt-account-supabase-auth.mjs"
+    "test:jt-account-supabase-auth": "node --test scripts/test-jt-account-supabase-auth.mjs",
+    "test:jeff-knowledge": "node --test scripts/test-jeff-knowledge.mjs"
   },
   "engines": {
     "node": ">=22"
