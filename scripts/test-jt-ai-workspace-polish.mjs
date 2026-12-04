@@ -48,7 +48,7 @@ test("JT AI Agent opens a fresh chat, keeps Prompt Studio out of chat navigation
 });
 test("Jeff AI uses a dedicated Copilot-inspired response instruction for JT AI Agent",()=>{
  assert.match(api,/JT_AI_AGENT_STYLE/);
- assert.match(api,/payload\.source === "jt-ai-agent"/);
+ assert.match(api,/const system = SYSTEM \+ "\\n\\n" \+ JT_AI_AGENT_STYLE/);
  assert.match(api,/content: system/);
 });
 test("JT apps show their own animated logo while loading",()=>{

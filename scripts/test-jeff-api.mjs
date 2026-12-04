@@ -88,7 +88,7 @@ try {
   let result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.provider, "OpenRouter");
-  assert.equal(result.profile, "JT AI Core v1 · Free");
+  assert.equal(result.profile, "JT AI Core v2 · OpenRouter + Gemini");
 
   assert.equal(calls[0].body.model, "openrouter/free");
   calls = [];
@@ -128,20 +128,20 @@ try {
   assert.equal(calls[0].url, "https://api.groq.com/openai/v1/chat/completions");
   assert.equal(calls[0].body.model, "openai/gpt-oss-20b");
 
-  // Gemini 2.5 Flash-Lite uses the same free-tier gate and never triggers a paid fallback.
+  // Gemini 3.5 Flash-Lite uses the same free-tier gate and never triggers a paid fallback.
   calls = [];
   globalThis.fetch = async (url, init) => {
     calls.push({ url: String(url), body: JSON.parse(init.body) });
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "Flash-Lite works." }] } }] }), { status: 200 });
   };
-  response = await invoke({ message: "test Gemini Flash-Lite", model: "gemini-2.5-flash-lite" }, {
+  response = await invoke({ message: "test Gemini Flash-Lite", model: "gemini-3.5-flash-lite" }, {
     env: { JEFF_API_ENABLED: "true", GEMINI_API_KEY: "test-gemini-key", GEMINI_FREE_TIER_CONFIRMED: "true" }
   });
   result = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(result.model, "gemini-2.5-flash-lite");
+  assert.equal(result.model, "gemini-3.5-flash-lite");
   assert.equal(calls.length, 1);
-  assert.ok(calls[0].url.includes("gemini-2.5-flash-lite"));
+  assert.ok(calls[0].url.includes("gemini-3.5-flash-lite"));
 
   // Gemini quota errors remain errors; they do not trigger another provider or a paid fallback.
   calls = [];
@@ -149,20 +149,20 @@ try {
     calls.push(String(url));
     return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
   };
-  response = await invoke({ message: "test Gemini", model: "gemini-2.5-flash" }, {
+  response = await invoke({ message: "test Gemini", model: "gemini-3.8-flash" }, {
     env: { JEFF_API_ENABLED: "true", GEMINI_API_KEY: "test-gemini-key", GEMINI_FREE_TIER_CONFIRMED: "true" }
   });
   result = await response.json();
   assert.equal(response.status, 429);
   assert.equal(result.error, "free_quota_exhausted");
   assert.equal(calls.length, 1);
-  assert.ok(calls[0].includes("gemini-2.5-flash"));
+  assert.ok(calls[0].includes("gemini-3.8-flash"));
 } finally {
   globalThis.fetch = originalFetch;
 }
 
 // A provider key alone is not enough: Gemini must be explicitly confirmed as a free-tier project.
-response = await invoke({ message: "test Gemini without free confirmation", model: "gemini-2.5-flash" }, {
+response = await invoke({ message: "test Gemini without free confirmation", model: "gemini-3.8-flash" }, {
   env: { JEFF_API_ENABLED: "true", GEMINI_API_KEY: "test-gemini-key" }
 });
 assert.equal(response.status, 503);
