@@ -34,6 +34,9 @@ on:
       - "functions/api/auth/**"
       - "docs/JT-ACCOUNT-CLOUD-CONNECTORS-ACTIVATION.md"
       - "scripts/test-jeff-project-context.mjs"
+      - "functions/api/knowledge.js"
+      - "scripts/test-jeff-knowledge.mjs"
+      - "docs/JEFF-AI-ECOSYSTEM-KNOWLEDGE.md"
       - "scripts/test-jt-app-icons.mjs"
       - "scripts/test-jt-workspace-shell.mjs"
       - "scripts/test-jt-workspace-dashboard.mjs"
@@ -92,6 +95,7 @@ jobs:
           node --test scripts/test-jt-ai-workspace-polish.mjs
           node --check jt-ai-agent/project-context.js
           node --check functions/api/jeff.js
+          node --check functions/api/knowledge.js
           node --check functions/api/integrations.js
           node --check functions/api/create-image.js
           node --check jt-apps/jt-design/image-studio.js
@@ -126,6 +130,7 @@ jobs:
       - name: Test JT AI gateway request validation
         run: |
           node scripts/test-jeff-api.mjs
+          node --test scripts/test-jeff-knowledge.mjs
           node scripts/test-image-api.mjs
       - name: Test JT desktop application icons
         run: node scripts/test-jt-app-icons.mjs
